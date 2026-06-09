@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouCam Connect - Attendance</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">YC</span>
+          <div>
+            <strong>YouCam Connect</strong>
+            <span>Multi-campus attendance</span>
+          </div>
+        </div>
+        <nav class="role-tabs" aria-label="Role views">
+          <button class="active" data-role="admin">Admin</button>
+          <button data-role="user">User</button>
+          <button data-role="parent">Parent</button>
+          <button data-role="child">Student Card</button>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Service Control</p>
+          <h1 id="page-title">Administrator Console</h1>
+          <p id="page-copy">Admins can add children, remove records, manage users, and connect every campus and interface.</p>
+        </div>
+        <div class="stats">
+          <article><strong id="children-count">0</strong><span>Children</span></article>
+          <article><strong id="attendance-count">0</strong><span>Check-ins</span></article>
+          <article><strong>3</strong><span>Campuses</span></article>
+          <article><strong id="user-count">0</strong><span>Users</span></article>
+        </div>
+      </section>
+
+      <section id="staff-view" class="workspace">
+        <aside class="panel controls">
+          <h2>Interfaces</h2>
+          <div id="interface-list" class="stack"></div>
+          <h2>Campuses</h2>
+          <div id="campus-list" class="stack compact"></div>
+        </aside>
+
+        <section class="panel board">
+          <div class="board-head">
+            <div>
+              <p id="active-interface" class="eyebrow"></p>
+              <h2 id="active-campus"></h2>
+            </div>
+            <span id="permission-chip" class="chip">Full access</span>
+          </div>
+          <div id="service-row" class="services"></div>
+          <div class="sheet">
+            <div class="sheet-row sheet-head">
+              <span>Child</span>
+              <span>Contact</span>
+              <span>Attendance</span>
+              <span>Mark Service</span>
+            </div>
+            <div id="attendance-rows"></div>
+          </div>
+        </section>
+      </section>
+
+      <section id="admin-tools" class="admin-tools">
+        <form id="child-form" class="panel">
+          <h2>Add Child</h2>
+          <div class="form-grid">
+            <label>Child name<input name="name" required placeholder="Full name" /></label>
+            <label>Campus<select name="campus"></select></label>
+            <label>Child email<input name="email" type="email" placeholder="student@email.com" /></label>
+            <label>Child phone<input name="phone" placeholder="Phone number" /></label>
+            <label>Parent name<input name="guardian" placeholder="Parent or guardian" /></label>
+            <label>Parent phone<input name="guardianPhone" placeholder="Parent phone" /></label>
+          </div>
+          <button class="primary" type="submit">Add child</button>
+        </form>
+
+        <form id="user-form" class="panel">
+          <h2>Add User And Access</h2>
+          <div class="form-grid">
+            <label>User name<input name="name" required placeholder="Staff name" /></label>
+            <label>Role<select name="role"><option>Service User</option><option>Support</option><option>Admin</option></select></label>
+          </div>
+          <div id="interface-checks" class="checks"></div>
+          <div id="campus-checks" class="checks"></div>
+          <button class="primary" type="submit">Add user</button>
+        </form>
+
+        <section class="panel">
+          <h2>Children Registry</h2>
+          <div id="registry-list" class="registry"></div>
+        </section>
+      </section>
+
+      <section id="parent-view" class="lookup hidden">
+        <div class="panel lookup-form">
+          <h2>Find Your Child</h2>
+          <label>Child full name<input id="parent-name" placeholder="Required" /></label>
+          <label>Student email<input id="parent-email" placeholder="Optional verification" /></label>
+          <label>Phone number<input id="parent-phone" placeholder="Optional verification" /></label>
+        </div>
+        <div id="parent-results" class="results"></div>
+      </section>
+
+      <section id="child-view" class="lookup hidden">
+        <div class="panel lookup-form">
+          <h2>Student Attendance Card</h2>
+          <label>Student name<input id="child-name" value="Alex Johnson" /></label>
+          <span class="lock">Read-only card</span>
+        </div>
+        <div id="child-card" class="results"></div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

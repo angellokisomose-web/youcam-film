@@ -1,0 +1,18 @@
+/* Admin Logo Styles */
+.admin-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.admin-logo svg {
+    width: 60px;
+    height: 60px;
+}
+
+.admin-logo span {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+}
